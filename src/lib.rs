@@ -875,6 +875,9 @@ impl Artifacts {
             println!("cargo:rustc-link-lib=user32");
             println!("cargo:rustc-link-lib=crypt32");
             println!("cargo:rustc-link-lib=advapi32");
+            // OpenSSL 4 seeds its random generator with BCryptGenRandom.
+            // MSVC builds name bcrypt.lib in the object; MinGW needs it here.
+            println!("cargo:rustc-link-lib=bcrypt");
         } else if self.target == "wasm32-wasi" {
             println!("cargo:rustc-link-lib=wasi-emulated-signal");
             println!("cargo:rustc-link-lib=wasi-emulated-process-clocks");

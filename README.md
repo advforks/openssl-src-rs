@@ -16,6 +16,11 @@ the release tag and its commit.
 - **Stripped from the release:** submodule links, `*.pem` and `*.key`,
   every path with a component starting with `.`, `dev/` and
   `util/mktar.sh`. Nothing else is changed.
+- **Legacy ciphers are not built** (`no-legacy`, `no-rc2`, `no-rc4` and the
+  rest in `src/lib.rs`). A PKCS#12 file protected with RC2-40 or another
+  legacy cipher, as some older Windows and macOS exports are, cannot be
+  read. This is on purpose: the app says the file uses an old method that
+  isn't supported and asks for one exported again with AES.
 
 
 This crate contains the logic to build OpenSSL and is intended to be consumed by
