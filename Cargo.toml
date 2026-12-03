@@ -108,6 +108,10 @@ exclude = [
   '!openssl/util/copy.pl',
   # OpenSSL 4 generates the *_err.c/.h files with it during Configure.
   '!openssl/util/mkerr.pl',
+  # OpenSSL 4.1: the Unix build writes generated files through it, and
+  # install_dev copies headers with install-files.pl.
+  '!openssl/util/file-from-stdout.pl',
+  '!openssl/util/install-files.pl',
   '!openssl/**/build.info',
 ]
 
