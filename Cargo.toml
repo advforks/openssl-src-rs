@@ -14,6 +14,8 @@ Source of OpenSSL and logic to build it.
 exclude = [
   '.github',
   'ci',
+  'scripts',
+  'openssl-source.env',
   '.gitignore',
   '.gitmodules',
 

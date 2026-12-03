@@ -1,5 +1,23 @@
 # openssl-src
 
+## Scomm.AI fork
+
+This fork vendors an official OpenSSL release in `openssl/` and builds it
+with Scomm's Configure flags (see `src/lib.rs`). `openssl-source.env` names
+the release tag and its commit.
+
+- **Check:** `scripts/vendor-openssl.sh --check` rebuilds the expected tree
+  from the official tag and compares it with the committed `openssl/` (git
+  tree hashes, so file modes count). CI runs it on every push and weekly.
+- **Update:** `scripts/vendor-openssl.sh openssl-X.Y.Z` vendors a new
+  release, rewrites `openssl-source.env`, and bumps the crate version
+  (`300.99.P+X.Y.Z`; `openssl-sys` still requires `^300.2.0`). Build, then
+  commit.
+- **Stripped from the release:** submodule links, `*.pem` and `*.key`,
+  every path with a component starting with `.`, `dev/` and
+  `util/mktar.sh`. Nothing else is changed.
+
+
 This crate contains the logic to build OpenSSL and is intended to be consumed by
 the `openssl-sys` crate. You likely in theory aren't interacting with this too
 much!
