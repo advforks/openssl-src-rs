@@ -211,12 +211,10 @@ impl Build {
             // accepted every flag below.
             // That Windows target defines OPENSSL_NO_ASM itself. This list
             // does not pass no-asm, so other targets keep their assembly.
-            .arg("no-legacy")
             .arg("no-cast")
             .arg("no-bf")
             .arg("no-idea")
             .arg("no-rmd160")
-            .arg("no-rc2")
             .arg("no-rc4")
             .arg("no-rc5")
             .arg("no-md4")
@@ -243,8 +241,11 @@ impl Build {
             }
         }
 
+        // Scomm.AI: the `legacy` feature builds the legacy provider with RC2
+        // only, so PKCS#12 files from older Windows and Outlook (RC2-40 cert
+        // bags) can be imported. Without it, both stay off as before.
         if cfg!(not(feature = "legacy")) {
-            configure.arg("no-legacy");
+            configure.arg("no-legacy").arg("no-rc2");
         }
 
         if cfg!(feature = "ssl3") {
